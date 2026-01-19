@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InSync</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>InSync</h1>
+      <p class="subtitle">AI-powered tab organization</p>
+    </header>
+
+    <main>
+      <!-- Settings Section -->
+      <div class="settings-section">
+        <label for="backendUrl">Backend URL:</label>
+        <input
+          type="text"
+          id="backendUrl"
+          placeholder="http://localhost:8000"
+          value="http://localhost:8000"
+        >
+      </div>
+
+      <!-- Mode Toggle -->
+      <div class="mode-toggle">
+        <button id="autoModeBtn" class="mode-btn active">Auto</button>
+        <button id="manualModeBtn" class="mode-btn">Manual</button>
+      </div>
+
+      <!-- Manual Categories Input (hidden by default) -->
+      <div id="manualSection" class="manual-section hidden">
+        <label for="customCategories">Enter categories (comma-separated):</label>
+        <input
+          type="text"
+          id="customCategories"
+          placeholder="e.g., Work, Entertainment, Shopping, News"
+        >
+        <p class="hint">AI will sort your tabs into these categories</p>
+      </div>
+
+      <!-- Action Button -->
+      <button id="organizeBtn" class="primary-btn">
+        <span id="btnText">Organize Tabs</span>
+        <span id="btnLoader" class="loader hidden"></span>
+      </button>
+
+      <!-- Tab Count -->
+      <div id="tabCount" class="tab-count hidden">
+        Found <strong id="tabCountNumber">0</strong> tabs
+      </div>
+
+      <!-- Status Message -->
+      <div id="statusMessage" class="status-message hidden"></div>
+
+      <!-- Categories Display -->
+      <div id="categoriesContainer" class="categories-container hidden">
+        <h2>Categories</h2>
+        <div id="categoriesList"></div>
+      </div>
+    </main>
+
+    <footer>
+      <p class="footer-text">Powered by AI</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
